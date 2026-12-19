@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stockwise — Stock & Sales Management</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Multi-user online inventory and sales management system designed for small shop owners, online sellers, and wholesalers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ======================================================== -->
+  <!-- AUTHENTICATION PAGE: LOGIN & SIGN UP GATE (Design 6.1)   -->
+  <!-- ======================================================== -->
+  <div id="authPage" class="auth-page-wrapper">
+    <div class="auth-card-container">
+      <!-- Left / Brand Showcase Panel -->
+      <div class="auth-brand-panel">
+        <div class="auth-brand-header">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7.5 4.27 9 5.15"></path>
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+              <path d="m3.3 7 8.7 5 8.7-5"></path>
+              <path d="M12 22V12"></path>
+            </svg>
+          </div>
+          <span class="auth-brand-name">Stockwise</span>
+          <span class="brand-badge">PRO</span>
+        </div>
+
+        <div class="auth-brand-body">
+          <h2 class="auth-brand-heading">Practical stock & sales management for real businesses.</h2>
+          <p class="auth-brand-sub">Designed for small shop owners, online sellers, and wholesalers. Clear numbers, dependable inventory audits, and speed-optimized checkouts without decorative distractions.</p>
+
+          <div class="auth-feature-list">
+            <div class="auth-feature-item">
+              <span class="auth-feat-check">&#10003;</span>
+              <div>
+                <strong>Atomic Stock Deductions</strong>
+                <div class="auth-feat-desc">Sales and receipts adjust stock automatically with complete audit trails.</div>
+              </div>
+            </div>
+            <div class="auth-feature-item">
+              <span class="auth-feat-check">&#10003;</span>
+              <div>
+                <strong>Speed POS & Receipts</strong>
+                <div class="auth-feat-desc">Instant sales checkout terminal with printable receipts and returns.</div>
+              </div>
+            </div>
+            <div class="auth-feature-item">
+              <span class="auth-feat-check">&#10003;</span>
+              <div>
+                <strong>Profit & Loss Reporting</strong>
+                <div class="auth-feat-desc">Track real gross margins, operating expenses, and net profit.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-brand-footer">
+          <span>&bull; Isolated multi-tenant store records &bull; Daily timezone sync</span>
+        </div>
+      </div>
+
+      <!-- Right / Form Card Panel -->
+      <div class="auth-form-panel">
+        <!-- Tabs: Sign In / Create Store -->
+        <div class="auth-panel-tabs">
+          <button type="button" class="auth-tab-btn active" id="tabSignIn">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tabCreateStore">Create Store</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <div id="formSignInContainer" class="auth-form-container">
+          <div class="auth-form-header">
+            <h3 class="auth-form-title">Store Sign In</h3>
+            <p class="auth-form-subtitle">Enter your store credentials to enter your management dashboard.</p>
+          </div>
+
+          <form id="signInForm" autocomplete="on">
+            <div class="form-group mb-md">
+              <label class="form-label" for="loginEmail">Email or Phone Number</label>
+              <input type="text" id="loginEmail" class="form-control" value="john@metrogoods.com" placeholder="name@store.com or phone" required autofocus>
+            </div>
+
+            <div class="form-group mb-md">
+              <div class="d-flex justify-between align-center">
+                <label class="form-label" for="loginPassword">Password</label>
+                <a href="#" id="linkForgotPassword" class="form-link-sm">Forgot password?</a>
+              </div>
+              <div class="password-input-wrapper">
+                <input type="password" id="loginPassword" class="form-control" value="password123" placeholder="Enter password" required>
+                <button type="button" id="toggleLoginPasswordBtn" class="password-toggle-btn" aria-label="Toggle password visibility">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group mb-md">
+              <label class="toggle-switch-label">
+                <input type="checkbox" id="rememberMeCheck" checked>
+                <span class="toggle-switch-slider"></span>
+                <span class="toggle-label-text" style="font-size: 13px;">Remember this device</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-brand btn-lg w-100 mb-md" id="submitSignInBtn">
+              Sign In to Store
+            </button>
+
+            <!-- Quick Demo Credentials Box -->
+            <div class="demo-login-box">
+              <div class="demo-login-label">Default Demo Account:</div>
+              <div class="demo-credentials">
+                <code>john@metrogoods.com</code> &bull; <code>password123</code>
+              </div>
+              <button type="button" id="quickDemoLoginBtn" class="btn btn-outline btn-xs mt-sm w-100">
+                Quick 1-Click Demo Login &rarr;
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Create Store Form (Sign Up) -->
+        <div id="formCreateStoreContainer" class="auth-form-container hidden">
+          <div class="auth-form-header">
+            <h3 class="auth-form-title">Create Store Account</h3>
+            <p class="auth-form-subtitle">Set up your business inventory in under a minute.</p>
+          </div>
+
+          <form id="createStoreForm">
+            <div class="form-row mb-md">
+              <div class="form-group col-6">
+                <label class="form-label" for="signupFullName">Full Name *</label>
+                <input type="text" id="signupFullName" class="form-control" placeholder="e.g. Alex Morgan" required>
+              </div>
+              <div class="form-group col-6">
+                <label class="form-label" for="signupStoreName">Store Name *</label>
+                <input type="text" id="signupStoreName" class="form-control" placeholder="e.g. Apex Goods & Co." required>
+              </div>
+            </div>
+
+            <div class="form-row mb-md">
+              <div class="form-group col-6">
+                <label class="form-label" for="signupEmail">Email or Phone *</label>
+                <input type="text" id="signupEmail" class="form-control" placeholder="alex@apex.com" required>
+              </div>
+              <div class="form-group col-6">
+                <label class="form-label" for="signupCurrency">Store Currency</label>
+                <select id="signupCurrency" class="form-select">
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="PKR">PKR (₨)</option>
+                  <option value="INR">INR (₹)</option>
+                  <option value="CAD">CAD ($)</option>
+                  <option value="AUD">AUD ($)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row mb-lg">
+              <div class="form-group col-6">
+                <label class="form-label" for="signupPassword">Password *</label>
+                <input type="password" id="signupPassword" class="form-control" placeholder="At least 6 chars" minlength="6" required>
+              </div>
+              <div class="form-group col-6">
+                <label class="form-label" for="signupConfirmPassword">Confirm Password *</label>
+                <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Repeat password" minlength="6" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-brand btn-lg w-100" id="submitCreateStoreBtn">
+              Create Store & Launch
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app-layout hidden">
+    <!-- SIDEBAR NAVIGATION (Desktop persistent, Mobile off-canvas) -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7.5 4.27 9 5.15"></path>
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+              <path d="m3.3 7 8.7 5 8.7-5"></path>
+              <path d="M12 22V12"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Stockwise</span>
+            <span class="brand-badge">PRO</span>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Business Switcher / Store Info -->
+      <div class="store-info-card">
+        <div class="store-avatar" id="currentStoreInitial">M</div>
+        <div class="store-meta">
+          <span class="store-name" id="currentStoreName">Metro Goods & Co.</span>
+          <span class="store-role">Owner Account</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons inside Sidebar -->
+      <div class="sidebar-quick-actions">
+        <button id="quickRecordSaleBtn" class="btn btn-brand btn-sm w-100">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span>Record Sale</span>
+        </button>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <div class="nav-section-label">MANAGEMENT</div>
+        <a href="#overview" class="nav-item active" data-screen="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#products" class="nav-item" data-screen="products">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Products</span>
+          <span class="nav-pill" id="totalProductsCountBadge">18</span>
+        </a>
+        <a href="#inventory" class="nav-item" data-screen="inventory">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Inventory</span>
+          <span class="nav-pill alert-pill" id="lowStockCountBadge">4</span>
+        </a>
+        <a href="#sales" class="nav-item" data-screen="sales">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Sales & History</span>
+        </a>
+        <a href="#purchases" class="nav-item" data-screen="purchases">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Purchases & Suppliers</span>
+        </a>
+        <a href="#expenses" class="nav-item" data-screen="expenses">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          <span>Expenses</span>
+        </a>
+
+        <div class="nav-section-label">ANALYSIS & SYSTEM</div>
+        <a href="#reports" class="nav-item" data-screen="reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Reports & Analytics</span>
+        </a>
+        <a href="#customers" class="nav-item" data-screen="customers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Customers</span>
+        </a>
+        <a href="#settings" class="nav-item" data-screen="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer User Profile -->
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="user-avatar">JD</div>
+          <div class="user-info">
+            <span class="user-name">John Doe</span>
+            <span class="user-email">john@metrogoods.com</span>
+          </div>
+          <button id="authLogoutBtn" class="icon-btn text-muted" title="Log Out to Login Screen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="main-wrapper">
+      <!-- TOP APPLICATION HEADER -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuToggle" class="icon-btn mobile-menu-btn" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <div class="current-screen-info">
+            <h1 id="screenTitle" class="screen-title">Overview</h1>
+            <span id="screenSubtitle" class="screen-subtitle">Real-time daily operations and inventory tracking</span>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="global-search-container">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="globalSearchInput" placeholder="Search product, SKU, receipt #, or customer..." autocomplete="off">
+            <span class="search-kbd-shortcut">Ctrl+K</span>
+            <div id="searchResultsDropdown" class="search-results-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Preset date selector for Overview & Reports -->
+          <div class="date-selector-wrapper">
+            <select id="headerDateRange" class="form-select form-select-sm">
+              <option value="today" selected>Today (22 Nov 2026)</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+              <option value="custom">Custom Range...</option>
+            </select>
+          </div>
+
+          <!-- Notification indicator -->
+          <div class="notification-wrapper">
+            <button id="notificationBtn" class="icon-btn" aria-label="Notifications" title="Stock Notifications">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="notification-indicator" id="unreadNotifCount">4</span>
+            </button>
+            <div id="notificationDropdown" class="dropdown-menu notification-dropdown hidden">
+              <div class="dropdown-header">
+                <span class="dropdown-title">Inventory Alerts</span>
+                <span class="badge badge-warning" id="dropdownAlertCount">4 Items Low</span>
+              </div>
+              <div id="notificationList" class="notification-list">
+                <!-- Injected via JS -->
+              </div>
+              <div class="dropdown-footer">
+                <a href="#inventory" class="dropdown-footer-link" id="viewAllAlertsLink">View all in Inventory &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Direct Action Button -->
+          <button id="topRecordSaleBtn" class="btn btn-brand">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span>Record Sale</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENT BODY -->
+      <main class="main-content">
+
+        <!-- FIRST-TIME SETUP CHECKLIST BANNER (Design Section 6.1) -->
+        <div id="onboardingBanner" class="onboarding-card">
+          <div class="onboarding-left">
+            <div class="onboarding-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="onboarding-title">Welcome to Stockwise! Complete your quick store setup</div>
+              <div class="onboarding-desc">Follow these short steps to prepare your daily sales and automated stock deductions.</div>
+            </div>
+          </div>
+          <div class="onboarding-steps">
+            <div class="onboarding-step completed">
+              <span class="step-check">&#10003;</span>
+              <span>1. Store Created</span>
+            </div>
+            <div class="onboarding-step completed">
+              <span class="step-check">&#10003;</span>
+              <span>2. Currency Set ($ USD)</span>
+            </div>
+            <div class="onboarding-step active" id="onboardingStepProducts">
+              <span class="step-num">3</span>
+              <span>Add / Review Products</span>
+            </div>
+            <div class="onboarding-step" id="onboardingStepSale">
+              <span class="step-num">4</span>
+              <span>Record First Sale</span>
+            </div>
+          </div>
+          <button id="dismissOnboardingBtn" class="icon-btn text-muted" aria-label="Dismiss checklist">&times;</button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 1: OVERVIEW DASHBOARD (Design 6.2) -->
+        <!-- ========================================== -->
+        <section id="screen-overview" class="screen-view active">
+          <!-- Summary Cards Grid -->
+          <div class="metrics-grid">
+            <!-- Card 1: Sales Today -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Sales Today</span>
+                <div class="metric-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+              </div>
+              <div class="metric-value" id="kpiSalesToday">$1,420.50</div>
+              <div class="metric-comparison positive">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                <span>+12.4% vs yesterday</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Orders / Sales Today -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Orders Today</span>
+                <div class="metric-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                </div>
+              </div>
+              <div class="metric-value" id="kpiOrdersToday">18</div>
+              <div class="metric-comparison positive">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                <span>+3 orders vs yesterday</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Gross Profit -->
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Gross Profit</span>
+                <div class="metric-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                </div>
+              </div>
+              <div class="metric-value" id="kpiGrossProfit">$495.20</div>
+              <div class="metric-comparison neutral">
+                <span>34.8% gross margin</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Low Stock Warning -->
+            <div class="metric-card alert-card">
+              <div class="metric-header">
+                <span class="metric-label">Low-Stock Items</span>
+                <div class="metric-icon-box alert-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+              </div>
+              <div class="metric-value text-alert" id="kpiLowStock">4 Items</div>
+              <div class="metric-comparison alert-text">
+                <span>Action needed: Reorder soon</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Bar (Design 6.2) -->
+          <div class="quick-action-strip">
+            <span class="strip-label">Quick Actions:</span>
+            <div class="strip-buttons">
+              <button class="btn btn-outline btn-sm" id="quickAddProductBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Product
+              </button>
+              <button class="btn btn-brand btn-sm" id="quickPOSBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                Record Sale
+              </button>
+              <button class="btn btn-outline btn-sm" id="quickStockInBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                Stock In
+              </button>
+              <button class="btn btn-outline btn-sm" id="quickStockAdjustBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Stock Adjustment
+              </button>
+              <button class="btn btn-outline btn-sm" id="quickReportsBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                View Reports
+              </button>
+            </div>
+          </div>
+
+          <!-- Sales Trend Line Chart Card (Design 6.2) -->
+          <div class="content-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Sales Trend</h2>
+                <p class="card-desc">Revenue and order volume over the selected timeframe</p>
+              </div>
+              <div class="card-actions">
+                <div class="btn-group" id="chartPeriodGroup">
+                  <button class="btn btn-tab active" data-period="daily">Daily (Last 7d)</button>
+                  <button class="btn btn-tab" data-period="weekly">Weekly (4w)</button>
+                  <button class="btn btn-tab" data-period="monthly">Monthly (6m)</button>
+                </div>
+                <div class="chart-summary-total">
+                  <span class="total-label">Period Total:</span>
+                  <span class="total-amount" id="chartPeriodTotal">$9,415.00</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container" id="overviewChartContainer">
+                <!-- Clean SVG Line Chart generated dynamically -->
+                <svg id="overviewSalesChart" class="line-chart-svg" viewBox="0 0 800 240" preserveAspectRatio="none">
+                  <!-- Chart contents rendered via JS -->
+                </svg>
+                <div id="chartTooltip" class="chart-tooltip hidden"></div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot teal"></span> Sales Revenue ($)</span>
+                <span class="legend-item"><span class="legend-dot aqua"></span> Orders Count</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual Section: Low Stock Warning List + Recent Sales -->
+          <div class="dashboard-dual-grid">
+            <!-- Left: Low-Stock Urgent List -->
+            <div class="content-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Low-Stock Reminders</h2>
+                  <p class="card-desc">Items currently below their defined reorder threshold</p>
+                </div>
+                <a href="#inventory" class="btn btn-outline btn-xs" id="seeAllInventoryLink">View All</a>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th class="text-right">Stock</th>
+                        <th class="text-right">Reorder Level</th>
+                        <th class="text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overviewLowStockTableBody">
+                      <!-- Filled via JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Recent Sales -->
+            <div class="content-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent Sales</h2>
+                  <p class="card-desc">Last transactions recorded today</p>
+                </div>
+                <a href="#sales" class="btn btn-outline btn-xs" id="seeAllSalesLink">All Sales</a>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Receipt #</th>
+                        <th>Time</th>
+                        <th>Items</th>
+                        <th class="text-right">Total</th>
+                        <th>Payment</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overviewRecentSalesTableBody">
+                      <!-- Filled via JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 2: PRODUCTS CATALOG (Design 6.3) -->
+        <!-- ========================================== -->
+        <section id="screen-products" class="screen-view">
+          <div class="content-card">
+            <!-- Filters & Controls Bar -->
+            <div class="card-header flex-wrap gap-md">
+              <div class="search-filter-row">
+                <div class="filter-input-wrapper">
+                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" id="productSearchInput" class="form-control" placeholder="Search by name, SKU, barcode...">
+                </div>
+                <select id="productCategoryFilter" class="form-select">
+                  <option value="all">All Categories</option>
+                  <!-- Populated via JS -->
+                </select>
+                <select id="productStatusFilter" class="form-select">
+                  <option value="all">All Stock Statuses</option>
+                  <option value="in_stock">In Stock</option>
+                  <option value="low_stock">Low Stock</option>
+                  <option value="out_of_stock">Out of Stock</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+                <select id="productSupplierFilter" class="form-select">
+                  <option value="all">All Suppliers</option>
+                  <!-- Populated via JS -->
+                </select>
+                <button id="clearProductFiltersBtn" class="btn btn-outline btn-sm hidden">Clear Filters</button>
+              </div>
+
+              <div class="card-actions">
+                <button id="exportProductsCsvBtn" class="btn btn-outline btn-sm" title="Export product inventory to CSV">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Export CSV
+                </button>
+                <button id="importProductsCsvBtn" class="btn btn-outline btn-sm" title="Import products from CSV">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Import CSV
+                </button>
+                <button id="openAddProductModalBtn" class="btn btn-brand btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Product
+                </button>
+              </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table" id="productsTable">
+                  <thead>
+                    <tr>
+                      <th class="sortable" data-sort="name">Product <span class="sort-icon">&updownarrow;</span></th>
+                      <th>SKU / Barcode</th>
+                      <th>Category</th>
+                      <th class="text-right sortable" data-sort="cost">Cost Price <span class="sort-icon">&updownarrow;</span></th>
+                      <th class="text-right sortable" data-sort="price">Selling Price <span class="sort-icon">&updownarrow;</span></th>
+                      <th class="text-right sortable" data-sort="stock">Available Stock <span class="sort-icon">&updownarrow;</span></th>
+                      <th>Status</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productsTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Empty state when no products found -->
+              <div id="productsEmptyState" class="empty-state hidden">
+                <div class="empty-state-icon">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                </div>
+                <h3>No products found</h3>
+                <p>No products match your current search or filter criteria. Clear filters or add a new product to your inventory.</p>
+                <button class="btn btn-brand btn-sm" id="emptyStateAddProductBtn">Add First Product</button>
+              </div>
+
+              <!-- Table Pagination / Stats -->
+              <div class="table-footer">
+                <div class="text-muted" id="productsCountSummary">Showing 18 products</div>
+                <div class="pagination-controls">
+                  <button class="btn btn-outline btn-xs" disabled>&larr; Previous</button>
+                  <span class="page-indicator">Page 1 of 1</span>
+                  <button class="btn btn-outline btn-xs" disabled>Next &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 3: INVENTORY & MOVEMENTS (Design 6.6) -->
+        <!-- ========================================== -->
+        <section id="screen-inventory" class="screen-view">
+          <!-- Top Inventory Summary -->
+          <div class="metrics-grid mb-md">
+            <div class="metric-card">
+              <span class="metric-label">Total Stock Units</span>
+              <div class="metric-value" id="invTotalUnits">1,248</div>
+              <span class="metric-subtext">Across 18 catalog items</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Estimated Stock Value</span>
+              <div class="metric-value" id="invTotalCostValue">$24,180.00</div>
+              <span class="metric-subtext">Based on cost price (Qty &times; Cost)</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Estimated Retail Value</span>
+              <div class="metric-value" id="invTotalRetailValue">$39,450.00</div>
+              <span class="metric-subtext">Potential sales turnover</span>
+            </div>
+            <div class="metric-card alert-card">
+              <span class="metric-label">Attention Required</span>
+              <div class="metric-value text-alert" id="invAlertCount">4 Items</div>
+              <span class="metric-subtext">Low or out-of-stock items</span>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Stock Movements & Audit History</h2>
+                <p class="card-desc">Every receipt, sale deduction, physical audit correction, and return is permanently recorded.</p>
+              </div>
+              <div class="card-actions">
+                <button id="openStockInModalBtn" class="btn btn-brand btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                  Stock In (Receive Goods)
+                </button>
+                <button id="openStockAdjustModalBtn" class="btn btn-outline btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Stock Adjustment
+                </button>
+                <button id="openStockOutModalBtn" class="btn btn-outline btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                  Stock Out (Non-Sale)
+                </button>
+              </div>
+            </div>
+
+            <!-- Movement Filters -->
+            <div class="filter-strip">
+              <select id="movementTypeFilter" class="form-select form-select-sm">
+                <option value="all">All Movement Types</option>
+                <option value="Stock In">Stock In</option>
+                <option value="Sale">Sale Deductions</option>
+                <option value="Adjustment">Adjustments</option>
+                <option value="Stock Out">Stock Out</option>
+                <option value="Return">Returns</option>
+              </select>
+              <input type="text" id="movementSearchInput" class="form-control form-control-sm" placeholder="Filter by product, reference or user...">
+            </div>
+
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date & Time</th>
+                      <th>Product</th>
+                      <th>Movement Type</th>
+                      <th class="text-right">Qty Change</th>
+                      <th class="text-right">Remaining Stock</th>
+                      <th>Reason / Note</th>
+                      <th>Reference #</th>
+                      <th>Recorded By</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventoryMovementsTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 4: SALES & HISTORY (Design 6.8) -->
+        <!-- ========================================== -->
+        <section id="screen-sales" class="screen-view">
+          <div class="content-card">
+            <div class="card-header flex-wrap gap-md">
+              <div>
+                <h2 class="card-title">Sales Transactions</h2>
+                <p class="card-desc">Review sales receipts, order line items, payment status, and process authorized returns.</p>
+              </div>
+              <div class="card-actions">
+                <button id="exportSalesCsvBtn" class="btn btn-outline btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Export Sales CSV
+                </button>
+                <button id="openRecordSaleTerminalBtn" class="btn btn-brand btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                  Record New Sale
+                </button>
+              </div>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="filter-strip">
+              <input type="text" id="salesSearchInput" class="form-control form-control-sm" placeholder="Search receipt # (e.g. REC-1042) or customer...">
+              <select id="salesPaymentFilter" class="form-select form-select-sm">
+                <option value="all">All Payment Methods</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+              <select id="salesStatusFilter" class="form-select form-select-sm">
+                <option value="all">All Statuses</option>
+                <option value="Completed">Completed</option>
+                <option value="Returned">Returned / Refunded</option>
+              </select>
+            </div>
+
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Receipt #</th>
+                      <th>Date & Time</th>
+                      <th>Customer</th>
+                      <th>Items Purchased</th>
+                      <th>Payment Method</th>
+                      <th class="text-right">Total Amount</th>
+                      <th>Status</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="salesTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 5: PURCHASES & SUPPLIERS (Design 6.9) -->
+        <!-- ========================================== -->
+        <section id="screen-purchases" class="screen-view">
+          <div class="dashboard-dual-grid">
+            <!-- Left: Purchases List -->
+            <div class="content-card flex-2">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Stock Purchase Orders</h2>
+                  <p class="card-desc">Track supplier deliveries, unit costs, and warehouse receipt status.</p>
+                </div>
+                <button id="openNewPurchaseModalBtn" class="btn btn-brand btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  New Purchase
+                </button>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>PO #</th>
+                        <th>Date</th>
+                        <th>Supplier</th>
+                        <th>Items & Qty</th>
+                        <th class="text-right">Total Cost</th>
+                        <th>Status</th>
+                        <th class="text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="purchasesTableBody">
+                      <!-- Populated via JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Suppliers Directory -->
+            <div class="content-card flex-1">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Suppliers</h2>
+                  <p class="card-desc">Vendor contacts and terms</p>
+                </div>
+                <button id="openAddSupplierBtn" class="btn btn-outline btn-xs">+ Add Vendor</button>
+              </div>
+              <div class="card-body p-0">
+                <div class="supplier-list" id="suppliersListContainer">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 6: EXPENSES (Design 6.10) -->
+        <!-- ========================================== -->
+        <section id="screen-expenses" class="screen-view">
+          <!-- Financial Balance Strip -->
+          <div class="metrics-grid mb-md">
+            <div class="metric-card">
+              <span class="metric-label">Total Revenue (Selected Period)</span>
+              <div class="metric-value text-teal" id="expRevenueDisplay">$9,415.00</div>
+              <span class="metric-subtext">Gross sales turnover</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Cost of Goods Sold (COGS)</span>
+              <div class="metric-value" id="expCogsDisplay">$5,980.00</div>
+              <span class="metric-subtext">Direct cost of inventory sold</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Operating Expenses</span>
+              <div class="metric-value text-alert" id="expTotalExpensesDisplay">$1,230.00</div>
+              <span class="metric-subtext">Rent, delivery, utilities, packaging</span>
+            </div>
+            <div class="metric-card highlight-card">
+              <span class="metric-label">Estimated Net Profit</span>
+              <div class="metric-value" id="expNetProfitDisplay">$2,205.00</div>
+              <span class="metric-subtext">Revenue - (COGS + Expenses)</span>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Operating Expenses</h2>
+                <p class="card-desc">Record everyday operating costs: packaging, shipping, rent, utilities, and marketing.</p>
+              </div>
+              <button id="openRecordExpenseModalBtn" class="btn btn-brand btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Record Expense
+              </button>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Expense Title</th>
+                      <th>Category</th>
+                      <th class="text-right">Amount</th>
+                      <th>Payment Method</th>
+                      <th>Notes</th>
+                      <th class="text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expensesTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 7: REPORTS & ANALYTICS (Design 6.11) -->
+        <!-- ========================================== -->
+        <section id="screen-reports" class="screen-view">
+          <!-- Report Header Controls -->
+          <div class="content-card mb-md">
+            <div class="card-header flex-wrap gap-md">
+              <div class="report-filter-bar">
+                <span class="filter-label">Report Period:</span>
+                <div class="btn-group" id="reportPresetButtons">
+                  <button class="btn btn-tab active" data-preset="today">Today</button>
+                  <button class="btn btn-tab" data-preset="yesterday">Yesterday</button>
+                  <button class="btn btn-tab" data-preset="this_week">This Week</button>
+                  <button class="btn btn-tab" data-preset="last_week">Last Week</button>
+                  <button class="btn btn-tab" data-preset="this_month">This Month</button>
+                  <button class="btn btn-tab" data-preset="last_month">Last Month</button>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button id="printReportBtn" class="btn btn-outline btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                  Print Report
+                </button>
+                <button id="exportReportCsvBtn" class="btn btn-outline btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Export CSV
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Report Key Indicators -->
+          <div class="metrics-grid mb-md">
+            <div class="metric-card">
+              <span class="metric-label">Total Sales Revenue</span>
+              <div class="metric-value" id="reportRevVal">$9,415.00</div>
+              <span class="metric-subtext" id="reportPeriodText">This Month</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Total Transactions</span>
+              <div class="metric-value" id="reportCountVal">118 Orders</div>
+              <span class="metric-subtext">Completed sales</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Average Sale Value</span>
+              <div class="metric-value" id="reportAvgVal">$79.78</div>
+              <span class="metric-subtext">Per checkout</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Estimated Gross Margin</span>
+              <div class="metric-value text-teal" id="reportMarginVal">36.5%</div>
+              <span class="metric-subtext">(Revenue - COGS) &divide; Revenue</span>
+            </div>
+          </div>
+
+          <!-- Dual Visualizations: Top Products Performance & Payment Distribution -->
+          <div class="dashboard-dual-grid mb-md">
+            <!-- Product Performance Horizontal Bars -->
+            <div class="content-card flex-2">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Top Products Performance</h2>
+                  <p class="card-desc">Ranked by total revenue and unit sales volume</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="horizontal-bars-container" id="topProductsBarContainer">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Methods Breakdown -->
+            <div class="content-card flex-1">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Payment Methods</h2>
+                  <p class="card-desc">Volume by tender type</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="payment-method-stats" id="paymentMethodStatsContainer">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profit & Loss Summary Table -->
+          <div class="content-card">
+            <div class="card-header">
+              <h2 class="card-title">Profit & Loss Performance Statement</h2>
+            </div>
+            <div class="card-body p-0">
+              <table class="data-table summary-table">
+                <tbody>
+                  <tr>
+                    <td><strong>Gross Sales Revenue</strong></td>
+                    <td class="text-right" id="plGrossSales">$9,415.00</td>
+                  </tr>
+                  <tr>
+                    <td>Less: Cost of Goods Sold (COGS)</td>
+                    <td class="text-right text-muted" id="plCogs">($5,980.00)</td>
+                  </tr>
+                  <tr class="table-row-highlight">
+                    <td><strong>Gross Profit</strong></td>
+                    <td class="text-right text-teal"><strong id="plGrossProfit">$3,435.00</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Less: Operating Expenses (Rent, Logistics, Supplies)</td>
+                    <td class="text-right text-alert" id="plExpenses">($1,230.00)</td>
+                  </tr>
+                  <tr class="table-row-total">
+                    <td><strong>Estimated Net Profit</strong></td>
+                    <td class="text-right"><strong id="plNetProfit">$2,205.00</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 8: CUSTOMERS (Design 6.8 & 6.9) -->
+        <!-- ========================================== -->
+        <section id="screen-customers" class="screen-view">
+          <div class="content-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Customer Directory</h2>
+                <p class="card-desc">Optional client profiles, purchase history, and contact records.</p>
+              </div>
+              <button id="openAddCustomerModalBtn" class="btn btn-brand btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Customer
+              </button>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Customer Name</th>
+                      <th>Phone / Email</th>
+                      <th class="text-right">Total Purchases</th>
+                      <th class="text-right">Total Spent</th>
+                      <th>Last Purchase</th>
+                      <th class="text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customersTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 9: SETTINGS (Design 6.12) -->
+        <!-- ========================================== -->
+        <section id="screen-settings" class="screen-view">
+          <div class="settings-grid">
+            <!-- Business & Store Profile -->
+            <div class="content-card">
+              <div class="card-header">
+                <h2 class="card-title">Store Profile & Branding</h2>
+              </div>
+              <div class="card-body">
+                <form id="storeSettingsForm">
+                  <div class="form-group mb-md">
+                    <label class="form-label" for="settingStoreName">Store / Business Name</label>
+                    <input type="text" id="settingStoreName" class="form-control" value="Metro Goods & Co." required>
+                  </div>
+                  <div class="form-group mb-md">
+                    <label class="form-label" for="settingBusinessType">Business Type</label>
+                    <select id="settingBusinessType" class="form-select">
+                      <option value="retail">Retail Shop / Boutique</option>
+                      <option value="wholesale">Wholesale & Distribution</option>
+                      <option value="ecommerce">Online Store / E-Commerce</option>
+                      <option value="supermarket">Grocery / Supermarket</option>
+                      <option value="hardware">Hardware & Electronics</option>
+                    </select>
+                  </div>
+                  <div class="form-row mb-md">
+                    <div class="form-group col-6">
+                      <label class="form-label" for="settingCurrency">Store Currency</label>
+                      <select id="settingCurrency" class="form-select">
+                        <option value="USD" selected>USD ($) - US Dollar</option>
+                        <option value="EUR">EUR (€) - Euro</option>
+                        <option value="GBP">GBP (£) - British Pound</option>
+                        <option value="PKR">PKR (₨) - Pakistani Rupee</option>
+                        <option value="INR">INR (₹) - Indian Rupee</option>
+                        <option value="CAD">CAD ($) - Canadian Dollar</option>
+                        <option value="AUD">AUD ($) - Australian Dollar</option>
+                      </select>
+                      <span class="field-hint">Historic sales preserve their recorded currency symbol.</span>
+                    </div>
+                    <div class="form-group col-6">
+                      <label class="form-label" for="settingTimezone">Timezone</label>
+                      <select id="settingTimezone" class="form-select">
+                        <option value="UTC-5">UTC-5 (Eastern Time)</option>
+                        <option value="UTC+0">UTC+0 (London, GMT)</option>
+                        <option value="UTC+5" selected>UTC+5 (Pakistan Standard Time)</option>
+                        <option value="UTC+5:30">UTC+5:30 (India Standard Time)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-brand btn-sm">Save Store Settings</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tax & Sales Rules -->
+            <div class="content-card">
+              <div class="card-header">
+                <h2 class="card-title">Tax & Inventory Rules</h2>
+              </div>
+              <div class="card-body">
+                <form id="taxSettingsForm">
+                  <div class="form-group mb-md">
+                    <label class="toggle-switch-label">
+                      <input type="checkbox" id="settingEnableTax" checked>
+                      <span class="toggle-switch-slider"></span>
+                      <span class="toggle-label-text">Enable Tax Calculation on Sales</span>
+                    </label>
+                  </div>
+                  <div class="form-group mb-md">
+                    <label class="form-label" for="settingTaxRate">Default Tax Rate (%)</label>
+                    <input type="number" id="settingTaxRate" class="form-control" value="5.0" step="0.1" min="0" max="100">
+                  </div>
+                  <div class="form-group mb-md">
+                    <label class="toggle-switch-label">
+                      <input type="checkbox" id="settingPreventNegativeStock" checked>
+                      <span class="toggle-switch-slider"></span>
+                      <span class="toggle-label-text">Prevent Negative Stock (Block sale if insufficient stock)</span>
+                    </label>
+                    <span class="field-hint">When checked, cashiers cannot sell items with 0 available stock.</span>
+                  </div>
+                  <button type="submit" class="btn btn-brand btn-sm">Save Rules</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Team Members & Roles -->
+            <div class="content-card">
+              <div class="card-header">
+                <h2 class="card-title">Team Access & Roles</h2>
+              </div>
+              <div class="card-body">
+                <div class="team-member-item">
+                  <div class="user-avatar">JD</div>
+                  <div class="member-info">
+                    <span class="member-name">John Doe (You)</span>
+                    <span class="member-email">john@metrogoods.com</span>
+                  </div>
+                  <span class="badge badge-info">Owner</span>
+                </div>
+                <div class="team-member-item">
+                  <div class="user-avatar">SK</div>
+                  <div class="member-info">
+                    <span class="member-name">Sara Khan</span>
+                    <span class="member-email">sara@metrogoods.com</span>
+                  </div>
+                  <span class="badge badge-neutral">Cashier / Staff</span>
+                </div>
+                <button class="btn btn-outline btn-sm mt-md" id="inviteTeamBtn">+ Invite Team Member</button>
+              </div>
+            </div>
+
+            <!-- Data Export & Backup (Design 6.12) -->
+            <div class="content-card">
+              <div class="card-header">
+                <h2 class="card-title">Data Backup & Export</h2>
+              </div>
+              <div class="card-body">
+                <p class="text-muted mb-md">Export all business products, sales, stock movement audit trails, and expenses for offsite backup or tax reporting.</p>
+                <div class="btn-group-vertical">
+                  <button class="btn btn-outline btn-sm mb-sm" id="exportFullJsonBackupBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download Complete Store Backup (.json)
+                  </button>
+                  <button class="btn btn-outline btn-sm text-alert" id="resetSampleDataBtn">
+                    Reset to Default Demo Data
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: SPEED-OPTIMIZED RECORD A SALE / POS (Design 6.7) -->
+  <!-- ======================================================== -->
+  <div id="recordSaleModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="posModalTitle">
+    <div class="modal-box modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="posModalTitle" class="modal-title">Record a Sale</h2>
+          <span class="modal-subtitle">Fast checkout: scan or select items, configure discount, and confirm stock deduction.</span>
+        </div>
+        <button class="icon-btn close-modal-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <div class="pos-layout">
+        <!-- Left: Product Selection & Catalog Search -->
+        <div class="pos-products-pane">
+          <div class="pos-search-bar">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="posProductSearchInput" class="form-control" placeholder="Search product name, SKU or barcode to add..." autofocus>
+          </div>
+
+          <!-- Quick category pills -->
+          <div class="pos-category-pills" id="posCategoryPills">
+            <button class="category-pill active" data-cat="all">All Items</button>
+            <!-- Injected via JS -->
+          </div>
+
+          <!-- Grid of items to click-to-add -->
+          <div class="pos-grid" id="posProductCardsGrid">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- Right: Current Sale Cart & Payment Summary -->
+        <div class="pos-cart-pane">
+          <div class="pos-cart-header">
+            <h3 class="pos-cart-title">Current Order Line Items</h3>
+            <button id="clearCartBtn" class="btn btn-outline btn-xs">Clear Cart</button>
+          </div>
+
+          <!-- Customer selector -->
+          <div class="form-group mb-sm">
+            <label class="form-label-xs" for="posCustomerSelect">Customer (Optional)</label>
+            <select id="posCustomerSelect" class="form-select form-select-sm">
+              <option value="Walk-in Customer">Walk-in Customer (Guest)</option>
+              <!-- Customers injected via JS -->
+            </select>
+          </div>
+
+          <!-- Cart items list -->
+          <div class="pos-cart-items-container" id="posCartItemsList">
+            <div class="empty-cart-message">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              <p>No items added yet. Click an item on the left to start sale.</p>
+            </div>
+          </div>
+
+          <!-- Financial Calculation Breakdown -->
+          <div class="pos-totals-box">
+            <div class="pos-total-row">
+              <span>Subtotal</span>
+              <span id="posSubtotalDisplay">$0.00</span>
+            </div>
+            <div class="pos-total-row">
+              <div class="d-flex align-center gap-xs">
+                <span>Discount ($)</span>
+              </div>
+              <input type="number" id="posDiscountInput" class="form-control form-control-xs text-right" style="width: 70px;" value="0" min="0" step="0.5">
+            </div>
+            <div class="pos-total-row">
+              <div class="d-flex align-center gap-xs">
+                <span>Tax (<span id="posTaxRateLabel">5</span>%)</span>
+              </div>
+              <span id="posTaxDisplay">$0.00</span>
+            </div>
+            <div class="pos-grand-total-row">
+              <span>Grand Total</span>
+              <span class="grand-total-val" id="posGrandTotalDisplay">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Payment Method Choice (Cash, Card, Bank Transfer) -->
+          <div class="payment-method-selector mb-md">
+            <label class="form-label-xs">Payment Method:</label>
+            <div class="payment-tabs" id="posPaymentTabs">
+              <button type="button" class="pay-tab active" data-method="Cash">Cash</button>
+              <button type="button" class="pay-tab" data-method="Card">Card</button>
+              <button type="button" class="pay-tab" data-method="Bank Transfer">Bank Transfer</button>
+            </div>
+          </div>
+
+          <!-- Checkout Confirm Action Button -->
+          <button id="confirmCompleteSaleBtn" class="btn btn-brand btn-lg w-100" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Complete Sale & Deduct Stock
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: RECEIPT & SUCCESS VIEW (Design 6.7) -->
+  <!-- ======================================================== -->
+  <div id="receiptModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-md">
+      <div class="receipt-paper" id="printableReceiptContent">
+        <div class="receipt-header">
+          <h2 class="receipt-store-name" id="receiptStoreName">Metro Goods & Co.</h2>
+          <p class="receipt-store-address">Main Commercial Plaza, Suite 402<br>Tel: +1 (555) 019-2834</p>
+          <div class="receipt-divider"></div>
+          <div class="receipt-meta-grid">
+            <div><strong>Receipt:</strong> <span id="recNumber">REC-1049</span></div>
+            <div><strong>Date:</strong> <span id="recDate">22 Nov 2026, 12:30 PM</span></div>
+            <div><strong>Cashier:</strong> <span id="recCashier">John Doe</span></div>
+            <div><strong>Customer:</strong> <span id="recCustomer">Walk-in Customer</span></div>
+          </div>
+          <div class="receipt-divider"></div>
+        </div>
+
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="text-right">Qty</th>
+              <th class="text-right">Price</th>
+              <th class="text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody id="receiptItemsBody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+
+        <div class="receipt-divider"></div>
+
+        <div class="receipt-totals-list">
+          <div class="receipt-summary-line">
+            <span>Subtotal:</span>
+            <span id="recSubtotal">$0.00</span>
+          </div>
+          <div class="receipt-summary-line" id="recDiscountRow">
+            <span>Discount:</span>
+            <span id="recDiscount">-$0.00</span>
+          </div>
+          <div class="receipt-summary-line">
+            <span>Tax (5%):</span>
+            <span id="recTax">$0.00</span>
+          </div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-summary-line receipt-total-bold">
+            <span>TOTAL:</span>
+            <span id="recTotal">$0.00</span>
+          </div>
+          <div class="receipt-summary-line">
+            <span>Payment Method:</span>
+            <span id="recMethod">Cash</span>
+          </div>
+        </div>
+
+        <div class="receipt-footer">
+          <p>Thank you for your business!</p>
+          <p class="small text-muted">Stockwise Verified Transaction &bull; Stock Deducted</p>
+        </div>
+      </div>
+
+      <div class="receipt-actions-footer">
+        <button id="printReceiptBtn" class="btn btn-outline btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          Print Receipt
+        </button>
+        <button id="recordAnotherSaleBtn" class="btn btn-brand btn-sm">
+          Record Another Sale
+        </button>
+        <button id="closeReceiptModalBtn" class="btn btn-outline btn-sm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: ADD / EDIT PRODUCT (Design 6.4) -->
+  <!-- ======================================================== -->
+  <div id="productModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h2 id="productModalTitle" class="modal-title">Add New Product</h2>
+        <button class="icon-btn close-modal-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="productForm">
+        <input type="hidden" id="prodFormId">
+        <div class="modal-body">
+          <div class="form-row mb-md">
+            <div class="form-group col-8">
+              <label class="form-label" for="prodName">Product Name <span class="text-alert">*</span></label>
+              <input type="text" id="prodName" class="form-control" placeholder="e.g. Organic Ethiopian Coffee 250g" required>
+            </div>
+            <div class="form-group col-4">
+              <label class="form-label" for="prodCategory">Category <span class="text-alert">*</span></label>
+              <select id="prodCategory" class="form-select" required>
+                <option value="Beverages">Beverages</option>
+                <option value="Snacks & Bakery">Snacks & Bakery</option>
+                <option value="Pantry & Cooking">Pantry & Cooking</option>
+                <option value="Household">Household</option>
+                <option value="Personal Care">Personal Care</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row mb-md">
+            <div class="form-group col-6">
+              <label class="form-label" for="prodSku">SKU / Barcode</label>
+              <input type="text" id="prodSku" class="form-control" placeholder="e.g. COF-ETH-250">
+              <span class="field-hint">Unique identifier used for scanning and stock tracking.</span>
+            </div>
+            <div class="form-group col-6">
+              <label class="form-label" for="prodSupplier">Primary Supplier</label>
+              <select id="prodSupplier" class="form-select">
+                <option value="Apex Distribution">Apex Distribution</option>
+                <option value="Golden Harvest Supplies">Golden Harvest Supplies</option>
+                <option value="Prime Retail Imports">Prime Retail Imports</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row mb-md">
+            <div class="form-group col-6">
+              <label class="form-label" for="prodCostPrice">Cost Price ($) <span class="text-alert">*</span></label>
+              <input type="number" id="prodCostPrice" class="form-control" step="0.01" min="0" placeholder="0.00" required>
+              <span class="field-hint">Your purchase cost per unit. Used for profit & stock value.</span>
+            </div>
+            <div class="form-group col-6">
+              <label class="form-label" for="prodSellingPrice">Selling Price ($) <span class="text-alert">*</span></label>
+              <input type="number" id="prodSellingPrice" class="form-control" step="0.01" min="0" placeholder="0.00" required>
+              <span class="field-hint" id="prodMarginHelper">Retail price charged to customer.</span>
+            </div>
+          </div>
+
+          <div class="form-row mb-md">
+            <div class="form-group col-6">
+              <label class="form-label" for="prodStock">Current / Opening Stock <span class="text-alert">*</span></label>
+              <input type="number" id="prodStock" class="form-control" min="0" value="10" required>
+            </div>
+            <div class="form-group col-6">
+              <label class="form-label" for="prodLowStockThreshold">Low-Stock Alert Threshold <span class="text-alert">*</span></label>
+              <input type="number" id="prodLowStockThreshold" class="form-control" min="1" value="5" required>
+              <span class="field-hint">Trigger warnings when stock drops to or below this level.</span>
+            </div>
+          </div>
+
+          <div class="form-group mb-md">
+            <label class="form-label" for="prodDescription">Product Description (Optional)</label>
+            <textarea id="prodDescription" class="form-control" rows="2" placeholder="Storage instructions, brand specifications, or size..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline close-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-brand" id="saveProductBtn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- DRAWER: PRODUCT DETAILS & MOVEMENT AUDIT (Design 6.5) -->
+  <!-- ======================================================== -->
+  <div id="productDetailsDrawer" class="drawer-overlay hidden" role="dialog" aria-modal="true">
+    <div class="drawer-box">
+      <div class="drawer-header">
+        <div>
+          <span class="badge badge-info" id="detailProdCategory">Beverages</span>
+          <h2 class="drawer-title" id="detailProdName">Product Details</h2>
+          <span class="text-muted" id="detailProdSku">SKU: COF-001</span>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn" aria-label="Close details">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Quick stats cards -->
+        <div class="drawer-stat-grid mb-md">
+          <div class="drawer-stat-card">
+            <span class="stat-label">Available Stock</span>
+            <span class="stat-val" id="detailAvailableStock">24 Units</span>
+            <span class="badge" id="detailStockBadge">In Stock</span>
+          </div>
+          <div class="drawer-stat-card">
+            <span class="stat-label">Stock Value (Cost)</span>
+            <span class="stat-val" id="detailStockValue">$144.00</span>
+            <span class="stat-sub">Qty &times; Unit Cost</span>
+          </div>
+          <div class="drawer-stat-card">
+            <span class="stat-label">Cost Price</span>
+            <span class="stat-val" id="detailCostPrice">$6.00</span>
+          </div>
+          <div class="drawer-stat-card">
+            <span class="stat-label">Selling Price</span>
+            <span class="stat-val" id="detailSellingPrice">$11.50</span>
+            <span class="stat-sub text-teal" id="detailMarginDisplay">47.8% Margin</span>
+          </div>
+        </div>
+
+        <div class="drawer-actions mb-md">
+          <button class="btn btn-brand btn-sm" id="detailStockInBtn">Stock In</button>
+          <button class="btn btn-outline btn-sm" id="detailAdjustStockBtn">Adjust Count</button>
+          <button class="btn btn-outline btn-sm" id="detailEditProductBtn">Edit Details</button>
+        </div>
+
+        <!-- Recent Product Movements -->
+        <h3 class="section-title mb-sm">Audit Trail Movements</h3>
+        <div class="table-responsive mb-md">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th class="text-right">Change</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="detailMovementsTableBody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Recent Sales of this product -->
+        <h3 class="section-title mb-sm">Recent Sales</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Receipt #</th>
+                <th>Date</th>
+                <th class="text-right">Qty</th>
+                <th class="text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="detailSalesTableBody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: STOCK IN / STOCK ADJUSTMENT (Design 6.6) -->
+  <!-- ======================================================== -->
+  <div id="stockMovementModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="stockModalTitle">
+    <div class="modal-box modal-md">
+      <div class="modal-header">
+        <h2 id="stockModalTitle" class="modal-title">Stock In (Receive Goods)</h2>
+        <button class="icon-btn close-modal-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="stockMovementForm">
+        <input type="hidden" id="stockMovementType" value="Stock In">
+        <div class="modal-body">
+          <div class="form-group mb-md">
+            <label class="form-label" for="stockProductSelect">Select Product <span class="text-alert">*</span></label>
+            <select id="stockProductSelect" class="form-select" required>
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <div class="form-row mb-md">
+            <div class="form-group col-6">
+              <label class="form-label" for="stockCurrentDisplay">Current Stock</label>
+              <input type="text" id="stockCurrentDisplay" class="form-control" readonly disabled value="--">
+            </div>
+            <div class="form-group col-6">
+              <label class="form-label" for="stockQuantityChange" id="stockQuantityLabel">Quantity to Add <span class="text-alert">*</span></label>
+              <input type="number" id="stockQuantityChange" class="form-control" min="1" value="10" required>
+            </div>
+          </div>
+
+          <div class="form-group mb-md" id="stockReasonGroup">
+            <label class="form-label" for="stockReasonSelect">Reason for Adjustment <span class="text-alert">*</span></label>
+            <select id="stockReasonSelect" class="form-select">
+              <option value="Physical Count Correction">Physical Count Correction</option>
+              <option value="Damaged / Expired Goods">Damaged / Expired Goods</option>
+              <option value="Loss / Theft">Loss / Theft</option>
+              <option value="Supplier Return">Supplier Return</option>
+              <option value="Initial Opening Stock">Initial Opening Stock</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="field-hint">A valid reason is required for accounting audit compliance.</span>
+          </div>
+
+          <div class="form-group mb-md">
+            <label class="form-label" for="stockReferenceInput">Reference # / PO / Notes</label>
+            <input type="text" id="stockReferenceInput" class="form-control" placeholder="e.g. PO-9801 or physical count check">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline close-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-brand" id="confirmStockMovementBtn">Confirm & Update Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: SALES RETURN / REFUND (Design 6.8) -->
+  <!-- ======================================================== -->
+  <div id="salesReturnModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Process Sales Return</h2>
+          <span class="modal-subtitle" id="returnReceiptSub">Receipt #REC-1042</span>
+        </div>
+        <button class="icon-btn close-modal-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="salesReturnForm">
+        <input type="hidden" id="returnSaleReceiptId">
+        <div class="modal-body">
+          <div class="form-group mb-md">
+            <label class="form-label">Select Item to Return</label>
+            <select id="returnItemSelect" class="form-select" required>
+              <!-- Filled via JS based on sale items -->
+            </select>
+          </div>
+
+          <div class="form-row mb-md">
+            <div class="form-group col-6">
+              <label class="form-label" for="returnQuantityInput">Return Quantity</label>
+              <input type="number" id="returnQuantityInput" class="form-control" min="1" max="10" value="1" required>
+            </div>
+            <div class="form-group col-6">
+              <label class="form-label">Calculated Refund Value</label>
+              <input type="text" id="returnRefundValueDisplay" class="form-control" readonly disabled value="$0.00">
+            </div>
+          </div>
+
+          <div class="form-group mb-md">
+            <label class="form-label" for="returnReasonSelect">Return Reason <span class="text-alert">*</span></label>
+            <select id="returnReasonSelect" class="form-select" required>
+              <option value="Customer Changed Mind">Customer Changed Mind</option>
+              <option value="Defective / Damaged Item">Defective / Damaged Item</option>
+              <option value="Wrong Item Sold">Wrong Item Sold</option>
+              <option value="Expired Product">Expired Product</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-md">
+            <label class="toggle-switch-label">
+              <input type="checkbox" id="returnRestockCheckbox" checked>
+              <span class="toggle-switch-slider"></span>
+              <span class="toggle-label-text">Restore item to sellable inventory</span>
+            </label>
+            <span class="field-hint">Uncheck if the item is damaged or cannot be resold.</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline close-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-brand">Confirm Return & Issue Refund</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: RECORD EXPENSE (Design 6.10) -->
+  <!-- ======================================================== -->
+  <div id="expenseModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-md">
+      <div class="modal-header">
+        <h2 class="modal-title">Record Operating Expense</h2>
+        <button class="icon-btn close-modal-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="expenseForm">
+        <div class="modal-body">
+          <div class="form-group mb-md">
+            <label class="form-label" for="expTitle">Expense Description <span class="text-alert">*</span></label>
+            <input type="text" id="expTitle" class="form-control" placeholder="e.g. Courier Shipping to Client, Bubble Wrap" required>
+          </div>
+
+          <div class="form-row mb-md">
+            <div class="form-group col-6">
+              <label class="form-label" for="expCategory">Category <span class="text-alert">*</span></label>
+              <select id="expCategory" class="form-select" required>
+                <option value="Logistics & Delivery">Logistics & Delivery</option>
+                <option value="Packaging & Bags">Packaging & Bags</option>
+                <option value="Rent & Utilities">Rent & Utilities</option>
+                <option value="Advertising & Marketing">Advertising & Marketing</option>
+                <option value="Office & Maintenance">Office & Maintenance</option>
+                <option value="Staff Refreshments">Staff Refreshments</option>
+              </select>
+            </div>
+            <div class="form-group col-6">
+              <label class="form-label" for="expAmount">Amount ($) <span class="text-alert">*</span></label>
+              <input type="number" id="expAmount" class="form-control" step="0.01" min="0.01" placeholder="0.00" required>
+            </div>
+          </div>
+
+          <div class="form-row mb-md">
+            <div class="form-group col-6">
+              <label class="form-label" for="expDate">Date</label>
+              <input type="date" id="expDate" class="form-control" required>
+            </div>
+            <div class="form-group col-6">
+              <label class="form-label" for="expPaymentMethod">Payment Method</label>
+              <select id="expPaymentMethod" class="form-select">
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Card">Card</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group mb-md">
+            <label class="form-label" for="expNotes">Notes / Receipt Reference</label>
+            <input type="text" id="expNotes" class="form-control" placeholder="e.g. Invoice #9042 from courier">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline close-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-brand">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: NEW PURCHASE ORDER (Design 6.9) -->
+  <!-- ======================================================== -->
+  <div id="purchaseModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h2 class="modal-title">New Purchase Order</h2>
+        <button class="icon-btn close-modal-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="purchaseForm">
+        <div class="modal-body">
+          <div class="form-row mb-md">
+            <div class="form-group col-6">
+              <label class="form-label" for="poSupplier">Supplier Vendor <span class="text-alert">*</span></label>
+              <select id="poSupplier" class="form-select" required>
+                <!-- Filled via JS -->
+              </select>
+            </div>
+            <div class="form-group col-6">
+              <label class="form-label" for="poDate">Purchase Date <span class="text-alert">*</span></label>
+              <input type="date" id="poDate" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group mb-md">
+            <label class="form-label">Order Items</label>
+            <div id="poItemsContainer">
+              <!-- Row item template -->
+              <div class="po-item-row form-row mb-sm">
+                <div class="col-6">
+                  <select class="form-select po-product-select" required>
+                    <!-- Filled via JS -->
+                  </select>
+                </div>
+                <div class="col-3">
+                  <input type="number" class="form-control po-qty-input" placeholder="Quantity" min="1" value="20" required>
+                </div>
+                <div class="col-3">
+                  <input type="number" class="form-control po-unit-cost-input" placeholder="Unit Cost ($)" step="0.01" min="0" value="5.00" required>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-xs" id="addPoLineBtn">+ Add Another Product</button>
+          </div>
+
+          <div class="form-group mb-md">
+            <label class="toggle-switch-label">
+              <input type="checkbox" id="poAutoReceiveStock" checked>
+              <span class="toggle-switch-slider"></span>
+              <span class="toggle-label-text">Mark as Received & Automatically Increase Inventory</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline close-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-brand">Create Purchase Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: AUTHENTICATION / SIGN UP / LOGIN (Design 6.1) -->
+  <!-- ======================================================== -->
+  <div id="authModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="authTitle">Sign In to Stockwise</h2>
+          <span class="modal-subtitle">Isolated multi-tenant account data</span>
+        </div>
+        <button class="icon-btn close-modal-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <div class="auth-tabs mb-md">
+        <button type="button" class="auth-tab active" id="loginTabBtn">Login</button>
+        <button type="button" class="auth-tab" id="signupTabBtn">Sign Up New Store</button>
+      </div>
+
+      <form id="authForm">
+        <div id="signupFields" class="hidden">
+          <div class="form-group mb-md">
+            <label class="form-label" for="authFullName">Full Name</label>
+            <input type="text" id="authFullName" class="form-control" placeholder="e.g. John Doe">
+          </div>
+          <div class="form-group mb-md">
+            <label class="form-label" for="authStoreName">Business / Store Name</label>
+            <input type="text" id="authStoreName" class="form-control" placeholder="e.g. Metro Goods & Co.">
+          </div>
+        </div>
+
+        <div class="form-group mb-md">
+          <label class="form-label" for="authEmail">Email or Phone</label>
+          <input type="text" id="authEmail" class="form-control" value="john@metrogoods.com" required>
+        </div>
+
+        <div class="form-group mb-md">
+          <div class="d-flex justify-between">
+            <label class="form-label" for="authPassword">Password</label>
+            <a href="#" class="form-link" id="forgotPassLink">Forgot password?</a>
+          </div>
+          <div class="password-input-wrapper">
+            <input type="password" id="authPassword" class="form-control" value="password123" required>
+            <button type="button" id="togglePasswordBtn" class="password-toggle-btn" aria-label="Show password">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-footer p-0 mt-lg">
+          <button type="submit" class="btn btn-brand w-100" id="authSubmitBtn">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-navy: #071B2B;
+    --color-teal: #167D8D;
+    --color-cyan: #B9E4E8;
+    --color-surface: #EEEEEE;
+  }
+
+  body {
+    @apply bg-[#EEEEEE] text-gray-800 antialiased font-sans;
+    min-height: 100vh;
+  }
+}
+
+/* Explicit Brand Enforcements */
+.bg-navy {
+  background-color: #071B2B !important;
+}
+
+.bg-teal {
+  background-color: #167D8D !important;
+}
+
+.text-navy {
+  color: #071B2B !important;
+}
+
+.text-teal {
+  color: #167D8D !important;
+}
+
+.text-cyan {
+  color: #B9E4E8 !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Printable Receipts & Reports */
+@media print {
+  aside,
+  header,
+  nav,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}

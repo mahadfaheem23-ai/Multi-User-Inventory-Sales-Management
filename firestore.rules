@@ -1,0 +1,187 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isUser(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function getMembership(businessId) {
+      return get(/databases/$(database)/documents/businesses/$(businessId)/members/$(request.auth.uid));
+    }
+
+    function isMember(businessId) {
+      return isAuthenticated() && exists(/databases/$(database)/documents/businesses/$(businessId)/members/$(request.auth.uid));
+    }
+
+    function hasRole(businessId, role) {
+      return isMember(businessId) && getMembership(businessId).data.role == role;
+    }
+
+    function isOwnerOrAdmin(businessId) {
+      return hasRole(businessId, 'owner') || hasRole(businessId, 'admin');
+    }
+
+    function isManagerOrAbove(businessId) {
+      return isOwnerOrAdmin(businessId) || hasRole(businessId, 'manager');
+    }
+
+    function isStaffOrAbove(businessId) {
+      return isManagerOrAbove(businessId) || hasRole(businessId, 'staff');
+    }
+
+    // ------------------------------------------------------------------------
+    // Global User Profiles: users/{userId}
+    // ------------------------------------------------------------------------
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isUser(userId);
+      allow update: if isUser(userId) && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['id']));
+      allow delete: if false; // Users cannot be deleted directly from client
+    }
+
+    // ------------------------------------------------------------------------
+    // Businesses: businesses/{businessId}
+    // ------------------------------------------------------------------------
+    match /businesses/{businessId} {
+      allow read: if isMember(businessId);
+      allow create: if isAuthenticated() && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isOwnerOrAdmin(businessId);
+      allow delete: if hasRole(businessId, 'owner');
+
+      // Members subcollection
+      match /members/{memberId} {
+        allow read: if isMember(businessId);
+        // Owner/admin can add members; user can add themselves during onboarding if they created business; manager can add staff only
+        allow create: if isAuthenticated() && (
+          (request.auth.uid == memberId && get(/databases/$(database)/documents/businesses/$(businessId)).data.ownerId == request.auth.uid) ||
+          isOwnerOrAdmin(businessId) ||
+          (hasRole(businessId, 'manager') && 'role' in request.resource.data && request.resource.data.role == 'staff')
+        );
+        // Users cannot alter their own role
+        allow update: if isOwnerOrAdmin(businessId) && request.auth.uid != memberId;
+        // Owner can remove any non-self member; admin can remove non-owner non-self members; manager can remove staff only
+        allow delete: if request.auth.uid != memberId && (
+          hasRole(businessId, 'owner') ||
+          (hasRole(businessId, 'admin') && resource.data.role != 'owner') ||
+          (hasRole(businessId, 'manager') && resource.data.role == 'staff')
+        );
+      }
+
+      // Categories subcollection
+      match /categories/{categoryId} {
+        allow read: if isMember(businessId);
+        allow create, update: if isStaffOrAbove(businessId);
+        allow delete: if isOwnerOrAdmin(businessId);
+      }
+
+      // Products subcollection
+      match /products/{productId} {
+        allow read: if isMember(businessId);
+        allow create, update: if isStaffOrAbove(businessId);
+        allow delete: if isOwnerOrAdmin(businessId);
+      }
+
+      // Stock Movements (Audit log for inventory)
+      match /stockMovements/{movementId} {
+        allow read: if isMember(businessId);
+        // Created automatically upon sales, receipts, and authorized adjustments
+        allow create: if isStaffOrAbove(businessId) && request.resource.data.createdBy == request.auth.uid;
+        allow update, delete: if false; // Immutable audit records
+      }
+
+      // Sales subcollection
+      match /sales/{saleId} {
+        allow read: if isMember(businessId);
+        allow create: if isStaffOrAbove(businessId) && request.resource.data.createdBy == request.auth.uid;
+        allow update: if isManagerOrAbove(businessId);
+        allow delete: if isOwnerOrAdmin(businessId);
+
+        match /items/{itemId} {
+          allow read: if isMember(businessId);
+          allow create: if isStaffOrAbove(businessId);
+          allow update, delete: if isOwnerOrAdmin(businessId);
+        }
+      }
+
+      // Payments subcollection
+      match /payments/{paymentId} {
+        allow read: if isMember(businessId);
+        allow create: if isStaffOrAbove(businessId);
+        allow update, delete: if isOwnerOrAdmin(businessId);
+      }
+
+      // Suppliers subcollection
+      match /suppliers/{supplierId} {
+        allow read: if isMember(businessId);
+        allow create, update: if isStaffOrAbove(businessId);
+        allow delete: if isOwnerOrAdmin(businessId);
+      }
+
+      // Purchases subcollection
+      match /purchases/{purchaseId} {
+        allow read: if isMember(businessId);
+        allow create, update: if isStaffOrAbove(businessId);
+        allow delete: if isOwnerOrAdmin(businessId);
+
+        match /items/{itemId} {
+          allow read: if isMember(businessId);
+          allow create, update: if isStaffOrAbove(businessId);
+          allow delete: if isOwnerOrAdmin(businessId);
+        }
+      }
+
+      // Customers subcollection
+      match /customers/{customerId} {
+        allow read: if isMember(businessId);
+        allow create, update: if isStaffOrAbove(businessId);
+        allow delete: if isOwnerOrAdmin(businessId);
+      }
+
+      // Expenses subcollection
+      match /expenses/{expenseId} {
+        allow read: if isMember(businessId);
+        allow create: if isStaffOrAbove(businessId);
+        allow update: if isManagerOrAbove(businessId);
+        allow delete: if isOwnerOrAdmin(businessId);
+      }
+
+      // Returns subcollection
+      match /returns/{returnId} {
+        allow read: if isMember(businessId);
+        allow create: if isStaffOrAbove(businessId);
+        allow update: if isManagerOrAbove(businessId);
+        allow delete: if isOwnerOrAdmin(businessId);
+
+        match /items/{itemId} {
+          allow read: if isMember(businessId);
+          allow create: if isStaffOrAbove(businessId);
+          allow update, delete: if isOwnerOrAdmin(businessId);
+        }
+      }
+
+      // Audit logs
+      match /auditLogs/{logId} {
+        allow read: if isManagerOrAbove(businessId);
+        allow create: if isMember(businessId);
+        allow update, delete: if false; // Immutable audit trail
+      }
+
+      // Daily and Monthly Summaries
+      match /dailySummaries/{dateId} {
+        allow read: if isMember(businessId);
+        allow write: if isManagerOrAbove(businessId);
+      }
+
+      match /monthlySummaries/{monthId} {
+        allow read: if isMember(businessId);
+        allow write: if isManagerOrAbove(businessId);
+      }
+    }
+  }
+}
