@@ -156,9 +156,9 @@ describe('Financial & Business Logic Calculations', () => {
   describe('Team Member Credentials and Role-Based Access Limitations', () => {
     it('enforces role limitations on navigation items', () => {
       const ROLE_NAV_ACCESS: Record<string, string[]> = {
-        owner: ['/', '/products', '/categories', '/inventory', '/sales', '/purchases', '/returns', '/customers', '/suppliers', '/expenses', '/reports', '/activity', '/team', '/settings'],
-        admin: ['/', '/products', '/categories', '/inventory', '/sales', '/purchases', '/returns', '/customers', '/suppliers', '/expenses', '/reports', '/activity', '/team', '/settings'],
-        manager: ['/products', '/categories', '/inventory', '/sales', '/suppliers', '/expenses', '/activity', '/reports', '/team'],
+        owner: ['/', '/products', '/categories', '/inventory', '/sales', '/purchases', '/returns', '/customers', '/suppliers', '/expenses', '/reports', '/ai-insights', '/profit-loss', '/product-performance', '/pricing-discounts', '/stock-forecast', '/sales-strategy', '/ask-ai', '/activity', '/team', '/settings'],
+        admin: ['/', '/products', '/categories', '/inventory', '/sales', '/purchases', '/returns', '/customers', '/suppliers', '/expenses', '/reports', '/ai-insights', '/profit-loss', '/product-performance', '/pricing-discounts', '/stock-forecast', '/sales-strategy', '/ask-ai', '/activity', '/team', '/settings'],
+        manager: ['/products', '/categories', '/inventory', '/sales', '/suppliers', '/expenses', '/ai-insights', '/profit-loss', '/product-performance', '/pricing-discounts', '/stock-forecast', '/sales-strategy', '/ask-ai', '/activity', '/reports', '/team'],
         staff: ['/sales', '/returns', '/customers'],
         viewer: ['/', '/products'],
       };
@@ -174,7 +174,7 @@ describe('Financial & Business Logic Calculations', () => {
       expect(ROLE_NAV_ACCESS.staff).not.toContain('/expenses');
       expect(ROLE_NAV_ACCESS.staff).not.toContain('/suppliers');
 
-      // Manager role accesses products, categories, inventory, sales, suppliers, expenses, activity, reports, and team
+      // Manager role accesses operational and all 7 AI Business Analyst modules
       expect(ROLE_NAV_ACCESS.manager).toEqual([
         '/products',
         '/categories',
@@ -182,6 +182,13 @@ describe('Financial & Business Logic Calculations', () => {
         '/sales',
         '/suppliers',
         '/expenses',
+        '/ai-insights',
+        '/profit-loss',
+        '/product-performance',
+        '/pricing-discounts',
+        '/stock-forecast',
+        '/sales-strategy',
+        '/ask-ai',
         '/activity',
         '/reports',
         '/team',
@@ -191,9 +198,9 @@ describe('Financial & Business Logic Calculations', () => {
       expect(ROLE_NAV_ACCESS.manager).not.toContain('/returns');
       expect(ROLE_NAV_ACCESS.manager).not.toContain('/customers');
 
-      // Owner and Admin have access to all 14 modules
-      expect(ROLE_NAV_ACCESS.owner).toHaveLength(14);
-      expect(ROLE_NAV_ACCESS.admin).toHaveLength(14);
+      // Owner and Admin have access to all 21 modules
+      expect(ROLE_NAV_ACCESS.owner).toHaveLength(21);
+      expect(ROLE_NAV_ACCESS.admin).toHaveLength(21);
 
       // Viewer can ONLY view Dashboard (/) and Products (/products)
       expect(ROLE_NAV_ACCESS.viewer).toEqual(['/', '/products']);

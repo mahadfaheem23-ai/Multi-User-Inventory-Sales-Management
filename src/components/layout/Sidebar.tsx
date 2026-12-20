@@ -17,6 +17,11 @@ import {
   X,
   PlusCircle,
   Activity,
+  Sparkles,
+  Scale,
+  Tags,
+  Compass,
+  MessageSquare,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { UserRole } from '@/types';
@@ -43,6 +48,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenPos }) 
     { label: 'Suppliers', to: '/suppliers', icon: Building2, roles: ['owner', 'admin', 'manager'] },
     { label: 'Expenses', to: '/expenses', icon: Receipt, roles: ['owner', 'admin', 'manager'] },
     { label: 'Reports', to: '/reports', icon: BarChart3, roles: ['owner', 'admin', 'manager'] },
+    { label: 'AI Insights', to: '/ai-insights', icon: Sparkles, roles: ['owner', 'admin', 'manager'] },
+    { label: 'Profit & Loss', to: '/profit-loss', icon: Scale, roles: ['owner', 'admin', 'manager'] },
+    { label: 'Product Performance', to: '/product-performance', icon: Package, roles: ['owner', 'admin', 'manager'] },
+    { label: 'Pricing & Discounts', to: '/pricing-discounts', icon: Tags, roles: ['owner', 'admin', 'manager'] },
+    { label: 'Stock Forecast', to: '/stock-forecast', icon: Boxes, roles: ['owner', 'admin', 'manager'] },
+    { label: 'Sales Strategy', to: '/sales-strategy', icon: Compass, roles: ['owner', 'admin', 'manager'] },
+    { label: 'Ask AI', to: '/ask-ai', icon: MessageSquare, roles: ['owner', 'admin', 'manager'] },
     { label: 'Team Activity', to: '/activity', icon: Activity, roles: ['owner', 'admin', 'manager'] },
     { label: 'Team Members', to: '/team', icon: UserCog, roles: ['owner', 'admin', 'manager'] },
     { label: 'Settings', to: '/settings', icon: Settings, roles: ['owner', 'admin'] },

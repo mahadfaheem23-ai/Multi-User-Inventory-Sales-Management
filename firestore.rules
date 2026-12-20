@@ -182,6 +182,22 @@ service cloud.firestore {
         allow read: if isMember(businessId);
         allow write: if isManagerOrAbove(businessId);
       }
+
+      // Phase 1 AI Business Analyst (read-only for managers+; written only by Admin SDK / Cloud Functions)
+      match /aiInsights/{insightId} {
+        allow read: if isManagerOrAbove(businessId);
+        allow write: if false;
+      }
+
+      match /aiAnalysisRuns/{runId} {
+        allow read: if isManagerOrAbove(businessId);
+        allow write: if false;
+      }
+
+      match /aiChatHistory/{userId}/messages/{messageId} {
+        allow read, create: if isManagerOrAbove(businessId) && request.auth.uid == userId;
+        allow update, delete: if false;
+      }
     }
   }
 }

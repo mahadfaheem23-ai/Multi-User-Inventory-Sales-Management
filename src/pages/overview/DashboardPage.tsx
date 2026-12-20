@@ -34,7 +34,8 @@ import { formatCurrency, formatDateTime } from '@/utils/formatters';
 import { Link } from 'react-router-dom';
 
 export const DashboardPage: React.FC = () => {
-  const { activeBusiness } = useAuth();
+  const { activeBusiness, userRole, currentMember } = useAuth();
+  const isOwnerOrAdmin = (userRole || currentMember?.role) === 'owner' || (userRole || currentMember?.role) === 'admin';
   const [dateRange, setDateRange] = useState<'today' | '7days' | '30days' | 'this_month'>('30days');
   const [report, setReport] = useState<FinancialReportData | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
@@ -252,6 +253,34 @@ export const DashboardPage: React.FC = () => {
           </CardContent>
         </Card>
       </div>
+
+      {/* AI Insights Summary Section */}
+      {isOwnerOrAdmin && (
+        <Card className="border-[#167D8D]/30 bg-gradient-to-r from-[#071B2B] to-[#0E314D] text-white">
+          <CardContent className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#B9E4E8]">
+                  AI Business Analyst • Phase 1
+                </span>
+              </div>
+              <h2 className="text-base font-bold text-white">
+                Sales &amp; Profit Intelligence Ready
+              </h2>
+              <p className="text-xs text-slate-300">
+                Inspect top-performing products, negative-margin alerts, discount impact, and Gemini executive recommendations.
+              </p>
+            </div>
+            <Link
+              to="/ai-insights"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#167D8D] hover:bg-[#126471] text-white text-xs font-semibold shrink-0 transition-colors"
+            >
+              <span>Open AI Insights</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

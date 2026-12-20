@@ -22,6 +22,13 @@ import { CustomersPage } from '@/pages/customers/CustomersPage';
 import { SuppliersPage } from '@/pages/suppliers/SuppliersPage';
 import { ExpensesPage } from '@/pages/expenses/ExpensesPage';
 import { ReportsPage } from '@/pages/reports/ReportsPage';
+import { AIInsightsPage } from '@/pages/ai/AIInsightsPage';
+import { ProfitLossPage } from '@/pages/ai/ProfitLossPage';
+import { PricingDiscountsPage } from '@/pages/ai/PricingDiscountsPage';
+import { ProductPerformancePage } from '@/pages/ai/ProductPerformancePage';
+import { StockForecastPage } from '@/pages/ai/StockForecastPage';
+import { SalesStrategyPage } from '@/pages/ai/SalesStrategyPage';
+import { AskAIPage } from '@/pages/ai/AskAIPage';
 import { ActivityLogPage } from '@/pages/activity/ActivityLogPage';
 import { TeamPage } from '@/pages/team/TeamPage';
 import { SettingsPage } from '@/pages/settings/SettingsPage';
@@ -219,6 +226,62 @@ export const App: React.FC = () => {
                 element={
                   <RoleRoute allowedRoles={['owner', 'admin', 'manager']}>
                     <ReportsPage />
+                  </RoleRoute>
+                }
+              />
+              <Route
+                path="/ai-insights"
+                element={
+                  <RoleRoute allowedRoles={['owner', 'admin', 'manager']}>
+                    <AIInsightsPage />
+                  </RoleRoute>
+                }
+              />
+              <Route
+                path="/profit-loss"
+                element={
+                  <RoleRoute allowedRoles={['owner', 'admin', 'manager']}>
+                    <ProfitLossPage />
+                  </RoleRoute>
+                }
+              />
+              <Route
+                path="/pricing-discounts"
+                element={
+                  <RoleRoute allowedRoles={['owner', 'admin', 'manager']}>
+                    <PricingDiscountsPage />
+                  </RoleRoute>
+                }
+              />
+              <Route
+                path="/product-performance"
+                element={
+                  <RoleRoute allowedRoles={['owner', 'admin', 'manager']}>
+                    <ProductPerformancePage />
+                  </RoleRoute>
+                }
+              />
+              <Route
+                path="/stock-forecast"
+                element={
+                  <RoleRoute allowedRoles={['owner', 'admin', 'manager']}>
+                    <StockForecastPage />
+                  </RoleRoute>
+                }
+              />
+              <Route
+                path="/sales-strategy"
+                element={
+                  <RoleRoute allowedRoles={['owner', 'admin', 'manager']}>
+                    <SalesStrategyPage />
+                  </RoleRoute>
+                }
+              />
+              <Route
+                path="/ask-ai"
+                element={
+                  <RoleRoute allowedRoles={['owner', 'admin', 'manager']}>
+                    <AskAIPage />
                   </RoleRoute>
                 }
               />
