@@ -275,11 +275,18 @@ export const PurchasesPage: React.FC = () => {
                   type="number"
                   min="1"
                   placeholder="Qty"
-                  value={item.quantity}
+                  value={item.quantity === 0 ? '' : item.quantity}
                   onChange={e => {
                     const newItems = [...lineItems];
-                    newItems[idx].quantity = parseInt(e.target.value, 10) || 1;
+                    newItems[idx].quantity = e.target.value === '' ? 0 : parseInt(e.target.value, 10) || 0;
                     setLineItems(newItems);
+                  }}
+                  onBlur={() => {
+                    if (item.quantity < 1) {
+                      const newItems = [...lineItems];
+                      newItems[idx].quantity = 1;
+                      setLineItems(newItems);
+                    }
                   }}
                   className="w-20 h-9 px-2 text-xs text-right border border-brand-border rounded outline-none"
                 />
@@ -289,10 +296,10 @@ export const PurchasesPage: React.FC = () => {
                   min="0"
                   step="0.01"
                   placeholder="Unit Cost"
-                  value={item.unitCost}
+                  value={item.unitCost === 0 ? '' : item.unitCost}
                   onChange={e => {
                     const newItems = [...lineItems];
-                    newItems[idx].unitCost = parseFloat(e.target.value) || 0;
+                    newItems[idx].unitCost = e.target.value === '' ? 0 : parseFloat(e.target.value) || 0;
                     setLineItems(newItems);
                   }}
                   className="w-24 h-9 px-2 text-xs text-right border border-brand-border rounded outline-none"

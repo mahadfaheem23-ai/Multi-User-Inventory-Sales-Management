@@ -3,8 +3,11 @@ import { collection, getDocs, query, Timestamp, where } from 'firebase/firestore
 import { db, functions, isFirebaseConfigured } from './config';
 import {
   DateFilterPreset,
+  GeminiExecutiveSummary,
+  Phase1DeterministicMetrics,
   Phase1InsightsResponse,
 } from '@/types/aiInsights';
+import { formatCurrency } from '@/utils/formatters';
 import {
   calculatePhase1Insights,
   CalcReturnInput,
@@ -21,6 +24,117 @@ export interface FetchPhase1InsightsParams {
   customStart?: string;
   customEnd?: string;
   forceRefresh?: boolean;
+}
+
+function buildDeterministicExecutiveSummary(
+  metrics: Phase1DeterministicMetrics
+): GeminiExecutiveSummary {
+  const ccy = metrics.currency || 'PKR';
+  const netSalesStr = formatCurrency(metrics.netSalesRevenue, ccy);
+  const profitStr =
+    metrics.knownGrossProfit !== null
+      ? formatCurrency(metrics.knownGrossProfit, ccy)
+      : 'unavailable (missing unit cost)';
+  const marginStr =
+    metrics.grossProfitMarginPct !== null ? `${metrics.grossProfitMarginPct}%` : 'N/A';
+
+  const comp = metrics.periodComparison;
+  const salesDeltaStr =
+    comp.netSalesChangePct !== null
+      ? `${comp.netSalesChangeAbs >= 0 ? '+' : ''}${comp.netSalesChangePct}% vs previous period`
+      : `${comp.netSalesChangeAbs >= 0 ? '+' : ''}${formatCurrency(comp.netSalesChangeAbs, ccy)} vs previous period`;
+
+  const performance_summary = `During ${metrics.analyzedPeriod.label}, the business recorded ${metrics.eligibleOrdersCount} eligible order(s) with ${metrics.unitsSold} net unit(s) sold, generating ${netSalesStr} in net sales (${salesDeltaStr}). Known gross profit is ${profitStr} (margin: ${marginStr}, cost coverage: ${metrics.costCoveragePct}%).`;
+
+  const what_is_working: string[] = [];
+  if (metrics.bestSellersByQuantity.length > 0) {
+    const top = metrics.bestSellersByQuantity[0];
+    what_is_working.push(
+      `Top seller by volume: "${top.productName}" with ${top.quantitySold} unit(s) sold (${formatCurrency(top.netRevenue, ccy)} net sales).`
+    );
+  }
+  if (metrics.mostProfitableProducts.length > 0) {
+    const topP = metrics.mostProfitableProducts[0];
+    what_is_working.push(
+      `Highest profit contributor: "${topP.productName}" generating ${formatCurrency(topP.knownGrossProfit, ccy)} gross profit (${topP.grossMarginPct}% margin).`
+    );
+  }
+  if (comp.netSalesChangeAbs > 0) {
+    what_is_working.push(`Net sales increased by ${formatCurrency(comp.netSalesChangeAbs, ccy)} compared to ${metrics.comparisonPeriod.label}.`);
+  }
+  if (what_is_working.length === 0) {
+    what_is_working.push(`Recorded ${metrics.eligibleOrdersCount} completed order(s) totaling ${netSalesStr}.`);
+  }
+
+  const areas_of_concern: string[] = [];
+  if (metrics.lowOrNegativeProfitProducts.length > 0) {
+    const low = metrics.lowOrNegativeProfitProducts[0];
+    areas_of_concern.push(
+      `"${low.productName}" has ${ (low.knownGrossProfit || 0) < 0 ? 'negative' : 'low' } gross profit (${formatCurrency(low.knownGrossProfit, ccy)}, ${low.grossMarginPct}% margin).`
+    );
+  }
+  if (metrics.discountImpact.totalDiscountAmount > 0) {
+    areas_of_concern.push(
+      `Discounts reduced revenue by ${formatCurrency(metrics.discountImpact.totalDiscountAmount, ccy)} across ${metrics.discountImpact.discountedOrdersCount} order(s).`
+    );
+  }
+  if (metrics.hasPartialCostData) {
+    areas_of_concern.push(
+      `${metrics.incompleteCostLineCount} sale line(s) (${formatCurrency(metrics.incompleteCostRevenue, ccy)}) lacked valid unit cost and were excluded from profit.`
+    );
+  }
+  if (comp.netSalesChangeAbs < 0) {
+    areas_of_concern.push(
+      `Net sales declined by ${formatCurrency(Math.abs(comp.netSalesChangeAbs), ccy)} compared to the prior period.`
+    );
+  }
+  if (areas_of_concern.length === 0) {
+    areas_of_concern.push('No critical margin or cost-coverage issues detected in this period.');
+  }
+
+  const recommendations: GeminiExecutiveSummary['recommendations'] = [];
+  if (metrics.lowOrNegativeProfitProducts.length > 0) {
+    const low = metrics.lowOrNegativeProfitProducts[0];
+    recommendations.push({
+      title: `Review Pricing for ${low.productName}`,
+      priority: 'high',
+      rationale: `Current gross profit is ${formatCurrency(low.knownGrossProfit, ccy)} (${low.grossMarginPct}% margin).`,
+      suggested_action: 'Stop discounting this SKU and verify unit cost vs selling price in Pricing & Discounts.',
+    });
+  }
+  if (metrics.mostProfitableProducts.length > 0) {
+    const topP = metrics.mostProfitableProducts[0];
+    recommendations.push({
+      title: `Scale Top Margin Item: ${topP.productName}`,
+      priority: 'medium',
+      rationale: `Generated ${formatCurrency(topP.knownGrossProfit, ccy)} at ${topP.grossMarginPct}% margin.`,
+      suggested_action: 'Ensure adequate stock levels in Stock Forecast and prioritize it at checkout.',
+    });
+  }
+  if (metrics.hasPartialCostData) {
+    recommendations.push({
+      title: 'Complete Missing Product Unit Costs',
+      priority: 'high',
+      rationale: `Only ${metrics.costCoveragePct}% of revenue has recorded unit cost.`,
+      suggested_action: 'Update missing cost prices in the Products catalog for accurate margin reporting.',
+    });
+  }
+  if (recommendations.length === 0) {
+    recommendations.push({
+      title: 'Monitor Period Trends & Discounts',
+      priority: 'low',
+      rationale: 'Margins and cost coverage are healthy in the current window.',
+      suggested_action: 'Use the Discount Impact Simulator before launching new promotions.',
+    });
+  }
+
+  return {
+    performance_summary,
+    what_is_working,
+    areas_of_concern,
+    recommendations,
+    data_limitations: metrics.dataLimitations,
+  };
 }
 
 export const aiInsightsService = {
@@ -40,14 +154,15 @@ export const aiInsightsService = {
       });
 
       const nowIso = new Date().toISOString();
+      const hasSales = metrics.eligibleOrdersCount > 0;
       return {
         metrics,
-        aiSummary: null,
-        aiStatus: metrics.eligibleOrdersCount === 0 ? 'skipped_empty' : 'unavailable',
-        aiMessage:
-          metrics.eligibleOrdersCount === 0
-            ? 'No eligible sales recorded in the selected period.'
-            : 'Interactive Demo Mode: showing verified deterministic metrics. Deploy Firebase Cloud Functions with GEMINI_API_KEY for live Gemini narrative summaries.',
+        aiSummary: hasSales ? buildDeterministicExecutiveSummary(metrics) : null,
+        aiStatus: hasSales ? 'success' : 'skipped_empty',
+        aiSource: hasSales ? 'deterministic' : undefined,
+        aiMessage: hasSales
+          ? undefined
+          : 'No eligible sales recorded in the selected period.',
         generatedAt: nowIso,
         dataAsOf: nowIso,
         cached: false,
@@ -166,14 +281,15 @@ export const aiInsightsService = {
       });
 
       const nowIso = new Date().toISOString();
+      const hasSales = metrics.eligibleOrdersCount > 0;
       return {
         metrics,
-        aiSummary: null,
-        aiStatus: metrics.eligibleOrdersCount === 0 ? 'skipped_empty' : 'unavailable',
-        aiMessage:
-          metrics.eligibleOrdersCount === 0
-            ? 'No eligible sales recorded in the selected period.'
-            : 'Cloud Function "generateBusinessInsights" is not deployed or unreachable. Showing verified deterministic metrics directly from Cloud Firestore.',
+        aiSummary: hasSales ? buildDeterministicExecutiveSummary(metrics) : null,
+        aiStatus: hasSales ? 'success' : 'skipped_empty',
+        aiSource: hasSales ? 'deterministic' : undefined,
+        aiMessage: hasSales
+          ? undefined
+          : 'No eligible sales recorded in the selected period.',
         generatedAt: nowIso,
         dataAsOf: nowIso,
         cached: false,

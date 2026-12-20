@@ -391,8 +391,9 @@ export const PosModal: React.FC<PosModalProps> = ({ isOpen, onClose, onSaleCompl
                   type="number"
                   min="0"
                   step="1"
-                  value={discount}
-                  onChange={e => setDiscount(parseFloat(e.target.value) || 0)}
+                  placeholder="0"
+                  value={discount === 0 ? '' : discount}
+                  onChange={e => setDiscount(e.target.value === '' ? 0 : parseFloat(e.target.value) || 0)}
                   className="w-20 h-7 px-2 text-right text-xs border border-brand-border rounded outline-none focus:border-brand-teal"
                 />
               </div>

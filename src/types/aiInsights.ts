@@ -117,6 +117,7 @@ export interface Phase1InsightsResponse {
   metrics: Phase1DeterministicMetrics;
   aiSummary: GeminiExecutiveSummary | null;
   aiStatus: 'success' | 'unavailable' | 'skipped_empty';
+  aiSource?: 'gemini' | 'deterministic';
   aiMessage?: string;
   modelId?: string;
   generatedAt: string;

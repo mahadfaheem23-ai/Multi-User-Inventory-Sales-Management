@@ -389,11 +389,15 @@ export const AIInsightsPage: React.FC = () => {
                   Gemini AI Executive Summary &amp; Recommendations
                 </CardTitle>
               </div>
-              {data?.modelId && (
+              {data?.modelId ? (
                 <span className="text-[10px] font-mono bg-white/10 text-[#B9E4E8] px-2 py-0.5 rounded">
-                  Model: {data.modelId}
+                  Gemini AI • {data.modelId}
                 </span>
-              )}
+              ) : data?.aiSource === 'deterministic' ? (
+                <span className="text-[10px] font-mono bg-white/10 text-[#B9E4E8] px-2 py-0.5 rounded">
+                  Verified Deterministic Analysis
+                </span>
+              ) : null}
             </CardHeader>
             <CardContent className="p-5">
               {data?.aiStatus === 'success' && data.aiSummary ? (
