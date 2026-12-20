@@ -65,15 +65,8 @@ function save<T>(key: string, data: T[]): void {
 export const mockStore = {
   // Accounts Registry
   getAccounts(): StoreAccount[] {
-    const initial: StoreAccount[] = [
-      {
-        user: DEMO_PROFILE,
-        business: DEMO_BUSINESS,
-        member: DEMO_MEMBER,
-        password: 'password123',
-      },
-    ];
-    return getOrInit<StoreAccount>('stockwise_accounts', initial);
+    const accounts = getOrInit<StoreAccount>('stockwise_accounts', []);
+    return accounts.filter((a) => a.user.id !== DEMO_PROFILE.id);
   },
 
   registerAccount(
